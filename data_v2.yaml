@@ -1,0 +1,11 @@
+path: C:/Users/devan/PycharmProjects/Object-Detection-YOLO/combined_dataset
+
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 2
+
+names:
+  0: with helmet
+  1: without helmet

@@ -1,0 +1,10 @@
+path: C:/Users/devan/PycharmProjects/Object-Detection-YOLO/Helmet Detection
+
+train: images
+val: images
+
+nc: 2
+
+names:
+  0: with helmet
+  1: without helmet

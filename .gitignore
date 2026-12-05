@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv1/
+.venv2/
+
+# PyCharm
+.idea/
+
+# YOLO training outputs
+runs/
+
+# Database
+*.db
+
+/Videos
+/TrafficDashboard
+/tests
+/violation
+
+# Environment variables
+.env
+
+# ZIP files
+*.zip

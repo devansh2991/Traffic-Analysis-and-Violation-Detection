@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Traffic Safety Detection
 
 A modular computer-vision application for helmet compliance monitoring, designed to grow into speed and lane analytics.
@@ -57,3 +58,6 @@ pytest -q
 ```
 
 Training and dataset inspection scripts remain at the repository root for now. New runtime features should be added under `traffic_detection/features` and exposed through the service rather than creating another standalone script.
+=======
+# Traffic-Analysis-and-Violation-Detection
+>>>>>>> e73faca7fe68758d4d2cbdffaf93454a78d8d26a

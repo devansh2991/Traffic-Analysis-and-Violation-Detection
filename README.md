@@ -176,25 +176,25 @@ This section presents the visual outputs and analytical capabilities of the traf
 
 The dashboard provides a centralized interface for monitoring traffic activity, viewing detection results, and tracking system statistics.
 
-![Traffic Monitoring Dashboard](docs/images/dashboard.png)
+![Traffic Monitoring Dashboard](docs/images/Dashboard.png)
 
 ### 2. Detection Heatmap
 
 The detection heatmap visualizes the spatial distribution of detected objects across video frames. It helps identify frequently occupied regions and understand traffic movement patterns.
 
-![Detection Heatmap](docs/images/heatmap.png)
+![Detection Heatmap](docs/images/Heatmap.png)
 
 ### 3. Predicted Values
 
 The prediction results demonstrate the model's output on traffic footage, including detected objects and their associated confidence scores.
 
-![Predicted Values](docs/images/predictions.png)
+![Predicted Values](docs/images/Predicted_values.png)
 
 ### 4. Model Fitting Curve
 
 The fitting curve illustrates the model's training behavior and learning progression across epochs. It helps evaluate convergence and understand how the model performs during training and validation.
 
-![Model Fitting Curve](docs/images/fitting-curve.png)
+![Model Fitting Curve](docs/images/Fitting_curve.png)
 
 These visualizations provide insights into the application's detection capabilities, spatial traffic patterns, prediction outputs, and model training behavior.
 

@@ -1,63 +1,211 @@
-<<<<<<< HEAD
-# Traffic Safety Detection
+# Traffic Analysis and Violation Detection
 
-A modular computer-vision application for helmet compliance monitoring, designed to grow into speed and lane analytics.
+An AI-powered traffic monitoring system built using **Computer Vision, YOLO, OpenCV, and FastAPI** to detect traffic violations and analyze road activity through video streams.
 
-## Current status
+The project aims to improve road safety by automating vehicle monitoring, detecting helmet-related violations, and providing a foundation for advanced traffic analytics.
 
-- **Helmet detection:** implemented with an Ultralytics YOLO model.
-- **Speed detection:** planned; requires camera calibration and known scene distance.
-- **Lane detection:** planned; requires lane polygons or a lane-segmentation model.
-- **Web API and live stream:** implemented with FastAPI and the existing browser UI.
+## Overview
 
-## Project layout
+Traffic Analysis and Violation Detection is a modular computer-vision application designed to process live or recorded traffic footage, identify road users, and detect potential traffic violations.
+
+The system uses deep-learning-based object detection to analyze traffic scenes and provides a web-based interface for monitoring detection results.
+
+## Key Features
+
+- **Helmet Detection:** Detects helmet compliance using a custom-trained YOLO model.
+- **Real-Time Video Processing:** Processes recorded videos and supports live video streaming.
+- **Object Detection:** Identifies relevant objects in traffic footage.
+- **Violation Monitoring:** Provides a foundation for automated traffic violation identification.
+- **Web Dashboard:** Browser-based interface for viewing detection results.
+- **REST API:** FastAPI-powered backend for managing video processing and accessing system information.
+- **Modular Architecture:** Designed to support additional traffic analysis capabilities.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Computer Vision | OpenCV |
+| Object Detection | YOLO (Ultralytics) |
+| Deep Learning | PyTorch |
+| Backend | FastAPI |
+| Frontend | HTML, CSS, JavaScript |
+| Testing | Pytest |
+
+## Project Architecture
 
 ```text
-traffic_detection/
-  api.py                 FastAPI routes and application setup
-  config.py              Environment-driven settings and paths
-  models.py              Shared detection and feature status models
-  service.py             Video lifecycle, inference, annotation, and stats
-  detectors/helmet.py    YOLO adapter for helmet detections
-  features/              Extension boundaries for speed and lane analytics
-tests/                   Fast, model-free tests
-UI/static/               Browser frontend assets
-Videos/                  Local video inputs
-violation/images/        Saved violation images
-runs/                    Trained model artifacts
+Traffic-Analysis-and-Violation-Detection/
+│
+├── traffic_detection/
+│   ├── api.py
+│   ├── config.py
+│   ├── models.py
+│   ├── service.py
+│   │
+│   ├── detectors/
+│   │   └── helmet.py
+│   │
+│   └── features/
+│       ├── speed/
+│       └── lane/
+│
+├── tests/
+├── UI/
+│   └── static/
+│
+├── Videos/
+├── violation/
+│   └── images/
+│
+├── runs/
+├── main.py
+├── requirements.txt
+├── .env.example
+└── README.md
 ```
 
-## Setup
+## Current Development Status
 
-Use Python 3.11 or newer, create a virtual environment, and install dependencies:
+| Feature | Status |
+|---|---|
+| YOLO-based Helmet Detection | Implemented |
+| Video Processing | Implemented |
+| FastAPI Backend | Implemented |
+| Browser-based Dashboard | Implemented |
+| Live Video Streaming | Implemented |
+| Speed Violation Detection | Planned |
+| Lane Detection | Planned |
+| Advanced Traffic Analytics | Planned |
+| Continual Learning Integration | Under Development |
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/devansh2991/Traffic-Analysis-and-Violation-Detection.git
+```
+
+```bash
+cd Traffic-Analysis-and-Violation-Detection
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
 
 ```powershell
-python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-Copy the values from `.env.example` into your shell environment or deployment configuration. The default model is `runs/continual_learning/helmet_v3/weights/best.pt`.
+### 4. Configure Environment Variables
 
-## Run
+Use `.env.example` as a reference and configure the required environment variables.
 
-From the repository root:
+Ensure the trained YOLO model is available at the configured model path.
 
-```powershell
+Default model path:
+
+```text
+runs/continual_learning/helmet_v3/weights/best.pt
+```
+
+### 5. Run the Application
+
+```bash
 python main.py
 ```
 
-Open `http://127.0.0.1:8000`. The API also provides `/health`, `/features`, `/videos`, `/stats`, and `/video_feed`.
+Open the dashboard in your browser:
 
-For CPU-only systems, set `DETECTION_DEVICE=cpu`. Do not commit large model weights, generated videos, violation images, or databases to source control; keep those in local storage or an artifact store.
+```text
+http://127.0.0.1:8000
+```
 
-## Test
+## API Endpoints
 
-```powershell
+| Endpoint | Description |
+|---|---|
+| `/health` | Checks application health |
+| `/features` | Returns available detection features |
+| `/videos` | Provides video-related information |
+| `/stats` | Returns detection statistics |
+| `/video_feed` | Provides the video stream |
+
+## Running Tests
+
+Run the test suite using:
+
+```bash
 pytest -q
 ```
 
-Training and dataset inspection scripts remain at the repository root for now. New runtime features should be added under `traffic_detection/features` and exposed through the service rather than creating another standalone script.
-=======
-# Traffic-Analysis-and-Violation-Detection
->>>>>>> e73faca7fe68758d4d2cbdffaf93454a78d8d26a
+## Future Scope
+
+The project is being developed with a modular architecture to support future enhancements, including:
+
+- **Speed Estimation:** Estimate vehicle speed using camera calibration and known road distances.
+- **Lane Detection:** Identify lane boundaries and monitor vehicle movement.
+- **Advanced Violation Detection:** Extend automated monitoring to additional traffic violations.
+- **Vehicle Tracking:** Integrate multi-object tracking for consistent vehicle identification across frames.
+- **Continual Learning:** Adapt detection models to changing road environments and traffic conditions.
+- **Analytics Dashboard:** Provide detailed traffic statistics and violation reports.
+
+## Development Philosophy
+
+The system follows a modular design approach, separating detection models, video processing, API services, and analytics features.
+
+This architecture allows new capabilities to be integrated without restructuring the existing application.
+
+## Visualization & Model Analysis
+
+This section presents the visual outputs and analytical capabilities of the traffic detection system, including the monitoring dashboard, detection heatmaps, predicted values, and model training performance.
+
+### 1. Traffic Monitoring Dashboard
+
+The dashboard provides a centralized interface for monitoring traffic activity, viewing detection results, and tracking system statistics.
+
+![Traffic Monitoring Dashboard](docs/images/dashboard.png)
+
+### 2. Detection Heatmap
+
+The detection heatmap visualizes the spatial distribution of detected objects across video frames. It helps identify frequently occupied regions and understand traffic movement patterns.
+
+![Detection Heatmap](docs/images/heatmap.png)
+
+### 3. Predicted Values
+
+The prediction results demonstrate the model's output on traffic footage, including detected objects and their associated confidence scores.
+
+![Predicted Values](docs/images/predictions.png)
+
+### 4. Model Fitting Curve
+
+The fitting curve illustrates the model's training behavior and learning progression across epochs. It helps evaluate convergence and understand how the model performs during training and validation.
+
+![Model Fitting Curve](docs/images/fitting-curve.png)
+
+These visualizations provide insights into the application's detection capabilities, spatial traffic patterns, prediction outputs, and model training behavior.
+
+## Author
+
+**Devansh Kushwah**
+
+B.Tech – Computer Science and Engineering
+
+GitHub: [@devansh2991](https://github.com/devansh2991)
+
+---
+
+*Developed as an academic and engineering project focused on applying artificial intelligence and computer vision to real-world traffic safety challenges.*
